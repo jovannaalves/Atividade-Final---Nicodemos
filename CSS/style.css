@@ -23,7 +23,7 @@ body {
   padding: 24px;
 }
 
-header {
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
