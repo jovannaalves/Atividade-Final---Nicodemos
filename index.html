@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoramento Ambiental — Arduino</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>MONITORAMENTO AMBIENTAL — ARDUINO - GRUPO 4</h1>
+    <div class="status-sync">
+      <span class="dot" id="statusDot"></span>
+      <span id="ultimaAtualizacao">Conectando à planilha...</span>
+    </div>
+  </header>
+
+  <!-- Cartões de Indicadores -->
+  <section class="grid-cards">
+    <div class="card">
+      <h3>Temperatura Atual</h3>
+      <div class="valor" id="tempAtual">-- °C</div>
+      <div class="sub" id="tempMinMax">Mín: -- °C | Máx: -- °C</div>
+    </div>
+
+    <div class="card">
+      <h3>Umidade Atual</h3>
+      <div class="valor" id="umidAtual">-- %</div>
+      <div class="sub" id="umidMinMax">Mín: -- % | Máx: -- %</div>
+    </div>
+
+    <div class="card">
+      <h3>Médias do Período</h3>
+      <div class="valor valor-medio" id="tempMedia">-- °C</div>
+      <div class="sub" id="umidMedia">Umidade Média: -- %</div>
+    </div>
+
+    <div class="card">
+      <h3>Luminosidade & LED</h3>
+      <div class="valor valor-lum" id="ledEstado">--</div>
+      <div class="sub" id="lumAtual">Luminosidade: -- ADC</div>
+    </div>
+
+    <div class="card">
+      <h3>Total de Leituras</h3>
+      <div class="valor" id="totalLeituras">0</div>
+      <div class="sub" id="ultimoHorario">Última: --:--:--</div>
+    </div>
+  </section>
+
+  <!-- Alertas Automáticos -->
+  <section class="grid-alertas">
+    <div id="alertaTemp" class="alerta normal">STATUS DA TEMPERATURA: AGUARDANDO...</div>
+    <div id="alertaUmid" class="alerta normal">STATUS DA UMIDADE: AGUARDANDO...</div>
+  </section>
+
+  <!-- Gráficos -->
+  <section class="grid-graficos">
+    <div class="chart-box">
+      <h2>Temperatura ao longo do tempo (°C)</h2>
+      <canvas id="graficoTemp"></canvas>
+    </div>
+    <div class="chart-box">
+      <h2>Umidade ao longo do tempo (%)</h2>
+      <canvas id="graficoUmid"></canvas>
+    </div>
+  </section>
+
+  <script src="/JS/script.js"></script>
+</body>
+</html>
